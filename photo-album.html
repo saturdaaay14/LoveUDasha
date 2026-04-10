@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наш фотоальбом ❤️</title>
+    <link rel="stylesheet" href="Design.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff3366'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
+    <style>
+        .accordion-group {
+            margin-bottom: 20px;
+        }
+        .accordion-header {
+            background: linear-gradient(135deg, #dda8a8, #fc6363);
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 24px;
+            text-align: center;
+            transition: 0.3s;
+            margin-bottom: 5px;
+        }
+        .accordion-header:hover {
+            background: linear-gradient(135deg, #ff2c2c, #f84701);
+            transform: scale(1.02);
+        }
+        .accordion-content {
+            display: none;
+            padding-top: 10px;
+        }
+        .accordion-content.active {
+            display: block;
+            animation: fadeSlide 0.4s ease-out;
+        }
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-background" id="heartsBackground"></div>
+    <script src="scryptHearts.js"></script>
+
+    <div class="panel album-container">
+        <h1 class="album-title">Наши с тобой моменты 💖</h1>
+        <div id="photoGrid"></div>
+        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px;">
+            <button class="btn" onclick="window.location.href='index.html'">На главную</button>
+            <button class="btn" onclick="window.location.href='final.html'">Приколюшечка →</button>
+        </div>
+    </div>
+
+    <div id="lightbox" class="lightbox">
+        
+        <span class="close">&times;</span>
+        <button class="lightbox-prev">❮</button>
+        <img class="lightbox-content" id="lightbox-img">
+        <button class="lightbox-next">❯</button>
+        <div id="caption"></div>
+        <div class="lightbox-loader">
+            <div class="loader-ring"></div>
+        </div>
+    </div>
+
+    <script src="album.js"></script>
+</body>
+</html>

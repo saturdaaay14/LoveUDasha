@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финалочка!!!</title>
+    <link rel="stylesheet" href="Design.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff3366'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
+    <style>
+        .typing-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .typing-text {
+            font-size: 28px;
+            color: white;
+            font-weight: 600;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+        }
+        .typed-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background-color: #ff6699;
+            margin-left: 5px;
+            vertical-align: middle;
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .final-btn {
+            margin-top: 40px;
+            display: inline-block;
+        }
+        
+        .floating-heart {
+            text-align: center;
+            width: 100%;
+            margin: 20px 0 0 0;
+            position: relative;
+            z-index: 15;
+            margin-bottom: 10px;
+        }
+        .heart-emoji {
+            font-size: 50px;
+            animation: bounce 0.5s ease infinite alternate;
+            display: inline-block;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-15px); }
+        }
+
+        .photo-placeholder {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px auto;
+            background: linear-gradient(135deg, #dda8a8, #fc6363);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        .photo-placeholder:hover {
+            transform: scale(1.05);
+        }
+        .photo-placeholder img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-background" id="heartsBackground"></div>
+    <script src="scryptHearts.js"></script>
+
+    <div class="floating-heart">
+        <div class="heart-emoji">💖</div>
+    </div>
+
+    <div class="panel typing-container">
+        <div class="photo-placeholder" id="photoPlaceholder">
+            <img src="images/80084ed6b7040ea8b4ce2bf4b8fe6673.jpg" alt="Наше фото" class="photo-placeholder" style="object-fit: cover;">
+        </div>
+        <div id="messageContainer" class="typing-text"></div>
+        <div>
+            <button class="btn final-btn" onclick="window.location.href='index.html'">🔙 Вернуться на главную</button>
+        </div>
+    </div>
+
+    <script>
+        const message = "Ты — самое прекрасное, что случилось в моей жизни)))\nКаждый день с тобой — подарок)))\nСпасибо, что ты есть!))) ❤️";
+        
+        function typeText(element, text, speed = 60, callback) {
+            let i = 0;
+            element.textContent = '';
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            type();
+        }
+
+        const container = document.getElementById('messageContainer');
+        const cursorSpan = document.createElement('span');
+        cursorSpan.className = 'typed-cursor';
+        container.appendChild(cursorSpan);
+        
+        let printedText = '';
+        let i = 0;
+        function typeWithCursor() {
+            if (i < message.length) {
+                printedText += message.charAt(i);
+                container.innerHTML = printedText + '<span class="typed-cursor"></span>';
+                i++;
+                setTimeout(typeWithCursor, 60);
+            } else {
+                container.innerHTML = printedText + '<span class="typed-cursor"></span>';
+            }
+        }
+        
+        setTimeout(typeWithCursor, 500);
+    </script>
+</body>
+</html>
